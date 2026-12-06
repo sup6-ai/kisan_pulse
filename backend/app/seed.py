@@ -56,6 +56,20 @@ async def seed_initial_data(db: AsyncSession) -> None:
             highest_bid_inr=4050.0,
             status="OPEN",
             cold_storage_booked=True,
+
+        ),
+        HarvestListing(
+            farmer_name="Mahesh Patil",
+            village="Maddur, Mandya",
+            crop="Paddy",
+            grade="Grade A",
+            quantity_quintals=40.0,
+            asking_price_inr=2480.0,
+            highest_bid_inr=None,
+            status="OPEN",
+            cold_storage_booked=False,
+        ),
+    ]
        
 
     db.add_all(prices)
