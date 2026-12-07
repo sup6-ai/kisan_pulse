@@ -9,13 +9,6 @@ from app.routers import advisory, health, mandi, marketplace
 from app.seed import seed_initial_data
 
 
-@asynccontextmanager
-async def lifespan(_: FastAPI):
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
-    async with AsyncSessionLocal() as session:
-        await seed_initial_data(session)
-    yield
 
 
 app = FastAPI(
