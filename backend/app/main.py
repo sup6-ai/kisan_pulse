@@ -1,3 +1,12 @@
+import asyncio
+from contextlib import asynccontextmanager
+import random
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
+from app.config import settings
+from app.database import AsyncSessionLocal, Base, engine
+from app.routers import advisory, health, mandi, marketplace
+from app.seed import seed_initial_data
 
 
 @asynccontextmanager
